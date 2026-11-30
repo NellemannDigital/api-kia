@@ -51,10 +51,10 @@ class ProcessAdvisorActivity implements ShouldQueue
                 'selectedCar' => $payload['car']['name'] ?? null,
                 'modelID' => $payload['car']['web_id'] ?? null,
 
-                'bookingDate' => isset($payload['date'])
+                'bookingDate' => !empty($payload['date'])
                     ? Carbon::parse($payload['date'])->format('d-m-Y')
-                    : null,
-                'bookingTimeofDay' => $payload['time'] ?? null,
+                    : '',
+                'bookingTimeofDay' => $payload['time'] ?? '',
 
                 'selectedSubjects' => implode(', ', $payload['topics']) ?? '',
                 'customsubject' => $payload['custom_subject'] ?? null,
@@ -75,7 +75,7 @@ class ProcessAdvisorActivity implements ShouldQueue
 
                 'previouspage' => '',
                 
-                'bookingCustomTimeSelction' => true,
+                'bookingCustomTimeSelction' => !empty($payload['date']) && !empty($payload['time']),
 
                 'comment' => '',
 

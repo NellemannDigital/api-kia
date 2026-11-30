@@ -13,16 +13,20 @@ use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Services\GeocodingService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class AdvisorController extends Controller
 {
     public function book(Request $request)
     {
+        $enableDateTime = $request->boolean('enable_date_time', true);
+
         $data = $request->validate([
             'dealer_id' => 'required|exists:dealers,id',
             'type' => 'required|string',
-            'date' => 'required',
-            'time' => 'required',
+            'enable_date_time' => 'sometimes|boolean',
+            'date' => [Rule::requiredIf($enableDateTime), 'nullable', 'date_format:Y-m-d'],
+            'time' => [Rule::requiredIf($enableDateTime), 'nullable', 'date_format:H:i'],
             'payload' => 'required|array',
             'campaign' => 'nullable|string',
             'newsletter' => 'boolean',
@@ -30,15 +34,18 @@ class AdvisorController extends Controller
             'user_device' => 'nullable|string',
         ]);
 
-        $date = Carbon::parse($data['date']);
+        $date = $enableDateTime ? Carbon::parse($data['date']) : null;
+        $time = $enableDateTime ? $data['time'] : null;
 
         $activity = Activity::create([
             'dealer_id' => $data['dealer_id'],
             'type' => $data['type'],
             'date' => $date,
-            'time' => $data['payload']['time'],
+            'time' => $time,
             'data' => [
                 ...$data['payload'],
+                'date' => $date?->format('Y-m-d'),
+                'time' => $time,
                 'campaign' => $data['campaign'] ?? null,
                 'newsletter' => $data['newsletter'] ?? null,
                 'page_location' => $data['page_location'] ?? null,
