@@ -47,6 +47,8 @@ class SparePartMapper
 
             $price = Arr::get($foData, 'SalesPrice');
 
+            $alternativePartNumber = Arr::get($foData, 'AlternativeItemNumber');
+
             $discountCode = Arr::get(
                 $foData,
                 'SalesLineDiscountProductGroupCode'
@@ -55,6 +57,7 @@ class SparePartMapper
             return new SparePartData(
                 struct_id: $sparePartId,
                 part_number: $partNumber,
+                alternative_part_number: $alternativePartNumber,
                 name: $name,
                 eu_hs_code: $euHsCode,
                 group: $group,

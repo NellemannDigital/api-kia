@@ -16,7 +16,7 @@ class FoService
             ->get('/data/ReleasedProductsV2_NEL', [
                 'cross-company' => 'true',
                 '$filter' => "dataAreaId eq 'KIT' and ProductNumber eq '{$partNumber}'",
-                '$select' => 'ProductNumber,SalesPrice,SalesLineDiscountProductGroupCode',
+                '$select' => 'ProductNumber,SalesPrice,SalesLineDiscountProductGroupCode,AlternativeItemNumber',
                 '$top' => 1,
             ]);
 
