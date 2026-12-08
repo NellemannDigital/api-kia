@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\DealerController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\StockCarController;
+use App\Http\Controllers\Api\StockCarOfferController;
 use App\Http\Controllers\Api\TestDriveController;
 use App\Http\Controllers\Api\AdvisorController;
 use App\Http\Controllers\Api\UsedCarController;
@@ -14,10 +15,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/stock-cars', [StockCarController::class, 'index']);
+Route::post('/stock-cars/offers', StockCarOfferController::class)->middleware('throttle:5,1');
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('user', fn (Request $request) => $request->user());
 
     Route::post('/newsletter', [NewsletterController::class, 'submit']);
+    Route::post('/newsletter-pbv', [NewsletterController::class, 'submitPbv']);
 
     Route::prefix('test-drive')
         ->controller(TestDriveController::class)
