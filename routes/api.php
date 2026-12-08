@@ -14,8 +14,9 @@ use App\Http\Controllers\Api\SparePartController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/stock-cars', [StockCarController::class, 'index']);
-Route::post('/stock-cars/offers', StockCarOfferController::class)->middleware('throttle:5,1');
+//Route::get('/stock-cars', [StockCarController::class, 'index']);
+//Route::post('/stock-cars/offers', StockCarOfferController::class)->middleware('throttle:5,1');
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('user', fn (Request $request) => $request->user());
 
