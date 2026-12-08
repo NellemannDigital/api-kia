@@ -63,7 +63,6 @@ class DealerController extends Controller
 
         Bus::batch($jobs)
             ->onQueue('dynamics')
-            ->allowFailures()
             ->dispatch();
     }
 }

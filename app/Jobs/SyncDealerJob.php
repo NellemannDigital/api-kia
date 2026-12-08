@@ -7,13 +7,15 @@ use App\Models\Dealer;
 use App\Data\DealerData;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class SyncDealerJob implements ShouldQueue
 {
-    use Batchable, Queueable;
+    use Batchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected DealerData $dealerData;
 
