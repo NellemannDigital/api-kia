@@ -87,6 +87,11 @@ class ProductsSearchRequest extends PimRequest
                                 'FieldUid' => 'c64b73de-fefa-4e95-92a3-34533f97867e_NA_NA',
                                 'QueryOperator' => 1,
                                 'FilterValue' => '',
+                            ],
+                            [
+                                'FieldUid' => 'eb98ac4c-99dc-4819-b1eb-35d87005b002_NA_NA',
+                                'QueryOperator' => 0,
+                                'FilterValue' => true,
                             ]
                         ],
                         'BooleanOperator' => 0,
@@ -113,6 +118,11 @@ class ProductsSearchRequest extends PimRequest
                                 'FieldUid' => 'c64b73de-fefa-4e95-92a3-34533f97867e_NA_NA',
                                 'QueryOperator' => 1,
                                 'FilterValue' => '',
+                            ],
+                            [
+                                'FieldUid' => 'eb98ac4c-99dc-4819-b1eb-35d87005b002_NA_NA',
+                                'QueryOperator' => 0,
+                                'FilterValue' => true,
                             ]
                         ],
                         'BooleanOperator' => 0,
